@@ -1,0 +1,9 @@
+{
+  "best_params": {
+    "top_k": 50,
+    "alpha": 0.36531318053598805
+  },
+  "best_value": 0.009954100833851127,
+  "objective": "mrr",
+  "objective_k": 10
+}

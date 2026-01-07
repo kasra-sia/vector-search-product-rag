@@ -1,0 +1,123 @@
+project:
+  name: "vector-search-product-rag"
+  seed: 42
+
+paths:
+  raw_dir: "data/raw/Torob-Database"
+  processed_dir: "data/processed"
+  artifacts_dir: "artifacts"
+  reports_dir: "reports"
+
+data_files:
+  searches: "searches.parquet"
+  views_base: "base_views.parquet"
+  click_final: "final_clicks.parquet"
+  products_base: "base_products.parquet"
+  members: "members.parquet"
+  shops: "shops.parquet"
+  categories: "categories.parquet"
+  brands: "brands.parquet"
+  cities: "cities.parquet"
+
+subset:
+  enabled: false
+  strategy: "head_n"   # head_n | top_categories | top_brands
+  head_n: 200000
+  top_categories: []
+  top_brands: []
+
+preprocess:
+  text_fields: ["persian_name", "english_name", "extra_features"]
+  drop_no_image: true
+
+embeddings:
+  text:
+    model_name: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    batch_size: 64
+    normalize: true
+  image:
+    model_name: "openai/clip-vit-base-patch32"
+    batch_size: 32
+    image_size: 224
+    normalize: true
+    download_timeout_sec: 10
+    user_agent: "vector-search-product-rag/1.0"
+
+vector_db:
+  metric: "cosine"     # cosine | l2
+  save_prefix: "product_base"
+
+stage5:
+  input_clean_path: "data/processed/products_base_clean.parquet"
+
+  image_cache:
+    enabled: true
+    dir: "data/raw/image_cache"
+    pattern: "{row_idx}.jpg"
+    fallback_download: false
+
+  output:
+    text_index_path: "artifacts/faiss_text.index"
+    text_idmap_path: "artifacts/faiss_text_ids.parquet"
+    image_index_path: "artifacts/faiss_image.index"
+    image_idmap_path: "artifacts/faiss_image_ids.parquet"
+    metadata_path: "artifacts/embeddings_metadata.json"
+    report_path: "reports/feature_engineering.md"
+
+stage6:
+  output:
+    report_path: "reports/retrieval_models.md"
+    examples_path: "artifacts/retrieval_examples.json"
+
+    # Multimodal index outputs (built only if multimodal.enabled is true AND both modalities exist)
+    mm_index_path: "artifacts/faiss_mm.index"
+    mm_idmap_path: "artifacts/faiss_mm_ids.parquet"
+
+retrieval:
+  top_k: 50
+
+multimodal:
+  enabled: true
+  fusion: "concat"     # concat | weighted_sum
+  alpha: 0.36531318053598805
+
+tuning:
+  enabled: true
+  n_trials: 25
+  tune_top_k: true
+  top_k_range: [5, 50]
+  tune_alpha: true
+  alpha_range: [0.1, 0.9]
+
+  # ---- Stage 7 additions (for objective & evaluation set) ----
+  eval_max_queries: 5000        # number of unique queries sampled from logs
+  min_pos_per_query: 1          # drop queries with fewer positives than this
+  objective: "mrr"              # mrr | recall
+  objective_k: 10               # evaluate objective at fixed k for fair compare
+  sample_seed: 42               # sampling seed for eval queries
+
+stage7:
+  outputs:
+    trials_path: "artifacts/tuning_trials.json"
+    best_params_path: "artifacts/best_params.json"
+    report_path: "reports/hyperparameter_tuning.md"
+    convergence_plot_path: "reports/tuning_convergence.png"
+
+evaluation:
+  enabled: true
+  k_list: [5, 10, 20]
+
+stage8:
+  outputs:
+    report_path: "reports/evaluation.md"
+    results_path: "artifacts/eval_results.json"
+  eval:
+    max_queries: 5000
+    min_pos_per_query: 1
+    sample_seed: 42
+    use_best_params_if_available: true
+    qualitative_examples: 10 # number of qualitative examples to save
+
+run:
+  save_run_metadata: true
+  run_tag: "dev"
