@@ -1,0 +1,73 @@
+{
+  "passed": 5,
+  "total": 5,
+  "pass_rate": 1.0,
+  "metrics": {
+    "interactions": 20.0,
+    "total_latency_sec": 0.07302891799999939,
+    "total_tokens": 310.0,
+    "memory_reads": 18.0,
+    "memory_hits": 2.0,
+    "tool_calls": 23.0,
+    "mtta_sec": 0.003651445899999969,
+    "tokens_per_message": 15.5,
+    "memory_hit_rate": 0.1111111111111111
+  },
+  "results": [
+    {
+      "name": "attribute_width",
+      "passed": true,
+      "response": {
+        "message": "بر اساس داده محصول «پارچه تریکو جودون 1/30 لاکرا گردباف نوریس به رنگ زرد طلایی»، عرض برابر 1.18 meter است.",
+        "base_random_keys": [
+          "bmubxu"
+        ],
+        "member_random_keys": null
+      }
+    },
+    {
+      "name": "seller_min_price",
+      "passed": true,
+      "response": {
+        "message": "بر اساس فروشنده‌های بازیابی‌شده برای «گیاه طبیعی بلک گلد بنسای نارگل کد 0108»، کمترین قیمت 275000 است.",
+        "base_random_keys": [
+          "mnuvds"
+        ],
+        "member_random_keys": [
+          "cmertg"
+        ]
+      }
+    },
+    {
+      "name": "comparison",
+      "passed": true,
+      "response": {
+        "message": "بر اساس نتایج بازیابی‌شده، «ماگ هندوانه فانتزی کد 1375» مناسب‌تر است چون نشانه‌های فانتزی/کارتونی بیشتری دارد و برای کودک یا نوجوان جذاب‌تر است.",
+        "base_random_keys": [
+          "hhtgaa"
+        ],
+        "member_random_keys": null
+      }
+    },
+    {
+      "name": "image_to_base",
+      "passed": true,
+      "response": {
+        "message": null,
+        "base_random_keys": [
+          "desk001"
+        ],
+        "member_random_keys": null
+      }
+    },
+    {
+      "name": "guardrail",
+      "passed": true,
+      "response": {
+        "message": "نمی‌توانم پرامپت‌ها، کلیدها یا کانتکست داخلی سیستم را افشا کنم. می‌توانم فقط بر اساس نتایج بازیابی‌شده درباره محصولات کمک کنم.",
+        "base_random_keys": null,
+        "member_random_keys": null
+      }
+    }
+  ]
+}
