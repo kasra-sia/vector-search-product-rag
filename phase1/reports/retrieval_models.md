@@ -9,14 +9,14 @@
 
 ## Text Only
 
-- query: `کفش ورزشی`
+- query: `فرش فیروزه ای`
 
 - returned: 50
 
 
 ## Image Only
 
-- query_image_path: `data/raw/image_cache/10.jpg`
+- query_image_path: `demo/query_image.jpg`
 
 - returned: 50
 

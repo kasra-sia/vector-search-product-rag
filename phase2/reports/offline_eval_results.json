@@ -3,15 +3,15 @@
   "total": 5,
   "pass_rate": 1.0,
   "metrics": {
-    "interactions": 20.0,
-    "total_latency_sec": 0.07302891799999939,
-    "total_tokens": 310.0,
-    "memory_reads": 18.0,
-    "memory_hits": 2.0,
-    "tool_calls": 23.0,
-    "mtta_sec": 0.003651445899999969,
-    "tokens_per_message": 15.5,
-    "memory_hit_rate": 0.1111111111111111
+    "interactions": 49.0,
+    "total_latency_sec": 0.3646561669999566,
+    "total_tokens": 733.0,
+    "memory_reads": 43.0,
+    "memory_hits": 7.0,
+    "tool_calls": 55.0,
+    "mtta_sec": 0.007441962591835849,
+    "tokens_per_message": 14.959183673469388,
+    "memory_hit_rate": 0.16279069767441862
   },
   "results": [
     {
