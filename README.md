@@ -6,13 +6,13 @@ Phase 1 ([`phase1/`](phase1)) turns Torob's product tables into a search system:
 
 ## Phase 1: retrieval pipeline
 
-Every stage is a subcommand of `phase1/phase1.py`, driven by `phase1/config.yaml`, and writes a Markdown report to `phase1/reports/`.
+Each stage is a subcommand of `phase1/phase1.py`, driven by `phase1/config.yaml`, and writes a Markdown report to `phase1/reports/`.
 
 | Stage | Command | What it does |
 |---|---|---|
 | 1 | `init`, `check` | Create folders, verify the raw tables, save run metadata |
 | 2 | `stage2_schema`, `stage2_unify` | Map the relational schema and join products, shop offers, categories and brands into one table |
-| 3 | EDA | Profiles of products, offers and prices ([`eda_report.md`](phase1/reports/eda_report.md)) |
+| 3 | EDA | Profiles of products, offers and prices ([`eda_report.md`](phase1/reports/eda_report.md)). The code for this step is not in the repo, only its report and charts. |
 | 4 | `stage4_clean` | Normalize Persian and English text, build the text used for embedding, drop invalid rows |
 | 5 | `stage5_embed` | Text embeddings (`paraphrase-multilingual-MiniLM-L12-v2`) and image embeddings (`CLIP ViT-B/32`), L2-normalized and indexed in FAISS |
 | 6 | `stage6_retrieval` | Text-only, image-only and multimodal (concatenated text and image vectors) search |
@@ -72,6 +72,8 @@ The 6 unit tests and the offline script (5 scenarios based on the course's examp
 
 The Torob dataset and the built indexes (about 2 GB) are not included.
 
+Phase 1 needs Python 3.12 or older, because the pinned `torch` and `numpy` versions don't install on 3.13. `stage5_embed` reads product images from `data/raw/image_cache/` and never downloads them itself, so `download_images.py` fills that folder first. The original run embedded 99,561 images.
+
 Phase 1:
 
 ```bash
@@ -80,10 +82,11 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 # Put the Torob tables (parquet) in data/raw/Torob-Database/
-# and cached product images in data/raw/image_cache/{row_idx}.jpg
 python phase1.py check            --config config.yaml
+python phase1.py stage2_schema    --config config.yaml
 python phase1.py stage2_unify     --config config.yaml
 python phase1.py stage4_clean     --config config.yaml
+python download_images.py         --config config.yaml --limit 100000
 python phase1.py stage5_embed     --config config.yaml
 python phase1.py stage6_retrieval --config config.yaml --text "فرش فیروزه ای" --image demo/query_image.jpg
 python phase1.py stage7_tune      --config config.yaml
@@ -110,6 +113,7 @@ To run Phase 2 on the real catalog, run Phase 1 up to `stage4_clean` first, then
 ```
 phase1/
   phase1.py            the whole pipeline (stages 1 to 8)
+  download_images.py   fills the image cache that stage 5 reads
   config.yaml          paths, models, retrieval and tuning settings
   best_params.json     best parameters from stage 7
   reports/             reports and plots for every stage
