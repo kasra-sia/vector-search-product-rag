@@ -4,10 +4,10 @@ server:
 
 phase1:
   enabled: false
-  products_path: "phaze1/data/processed/products_base_clean.parquet"
-  members_path: "phaze1/data/raw/Torob-Database/members.parquet"
-  shops_path: "phaze1/data/raw/Torob-Database/shops.parquet"
-  cities_path: "phaze1/data/raw/Torob-Database/cities.parquet"
+  products_path: "phase1/data/processed/products_base_clean.parquet"
+  members_path: "phase1/data/raw/Torob-Database/members.parquet"
+  shops_path: "phase1/data/raw/Torob-Database/shops.parquet"
+  cities_path: "phase1/data/raw/Torob-Database/cities.parquet"
   max_products: null
 
 data:

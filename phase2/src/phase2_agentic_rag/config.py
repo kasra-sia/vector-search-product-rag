@@ -83,10 +83,10 @@ def load_config(path: Optional[str | Path] = None) -> AppConfig:
     data = DataPaths(
         sample_products_path=_as_path(phase2_root, str(data_raw.get("sample_products_path", "data/sample_products.jsonl"))),
         sample_members_path=_as_path(phase2_root, str(data_raw.get("sample_members_path", "data/sample_members.jsonl"))),
-        phase1_products_path=_as_path(WORKSPACE_ROOT, str(phase1_raw.get("products_path", "phaze1/data/processed/products_base_clean.parquet"))),
-        phase1_members_path=_as_path(WORKSPACE_ROOT, str(phase1_raw.get("members_path", "phaze1/data/raw/Torob-Database/members.parquet"))),
-        phase1_shops_path=_as_path(WORKSPACE_ROOT, str(phase1_raw.get("shops_path", "phaze1/data/raw/Torob-Database/shops.parquet"))),
-        phase1_cities_path=_as_path(WORKSPACE_ROOT, str(phase1_raw.get("cities_path", "phaze1/data/raw/Torob-Database/cities.parquet"))),
+        phase1_products_path=_as_path(WORKSPACE_ROOT, str(phase1_raw.get("products_path", "phase1/data/processed/products_base_clean.parquet"))),
+        phase1_members_path=_as_path(WORKSPACE_ROOT, str(phase1_raw.get("members_path", "phase1/data/raw/Torob-Database/members.parquet"))),
+        phase1_shops_path=_as_path(WORKSPACE_ROOT, str(phase1_raw.get("shops_path", "phase1/data/raw/Torob-Database/shops.parquet"))),
+        phase1_cities_path=_as_path(WORKSPACE_ROOT, str(phase1_raw.get("cities_path", "phase1/data/raw/Torob-Database/cities.parquet"))),
     )
 
     runtime_dir = _as_path(phase2_root, str(runtime_raw.get("dir", "runtime")))
