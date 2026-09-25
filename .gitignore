@@ -1,0 +1,18 @@
+# Torob dataset and built indexes (not redistributed)
+phase1/data/
+phase1/artifacts/
+
+# Phase 2 runtime files
+phase2/runtime/*
+!phase2/runtime/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# macOS
+.DS_Store
